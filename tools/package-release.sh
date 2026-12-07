@@ -3,6 +3,7 @@
 #   tools/package-release.sh 1.0.0
 # Run ./build.sh title and ./build.sh package first. The zip holds one folder, PPSA99791:
 #   eboot.bin, sce_sys/, sce_module/, licenses/, port/System/*.ini
+# Needs Docker: some licence texts are copied from the toolchain in the build volume (BUILD_VOLUME).
 # The player adds the game's folders and three engine packages from Unreal Tournament; see README.md.
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")/.." && pwd)
@@ -24,7 +25,18 @@ cat > "$STAGE/$TITLE_ID/Unreal/PUT_THE_GAME_FILES_HERE.txt" <<'TXT'
 2. Then copy Core.u, Engine.u and Fire.u from the System folder of your Unreal Tournament (v400) into System here,
    replacing Unreal Gold's three files of the same names.
 TXT
+L=$STAGE/$TITLE_ID/licenses
+cp "$HERE/LICENSING.md" "$L/"
+cp "$HERE/../../$SDL_SRC_REL/LICENSE.txt" "$L/SDL2-LICENSE.txt"
+docker run --rm -v "${BUILD_VOLUME:-dirt2ps5-build-data}":/build:ro -v "$L":/out "${BUILD_IMAGE:-dirt2ps5-build}" sh -c 'set -e
+    cp /build/PS5_Vulkan/.deps/work/radv-src/licenses/MIT /out/Mesa-MIT.txt
+    cp /build/PS5_Vulkan/.deps/work/radv-src/docs/license.rst /out/Mesa-license.rst
+    cp /build/PS5_PayloadSDK/LICENSE /out/PS5_PayloadSDK-GPL-3.0.txt'
 find "$STAGE" -name .DS_Store -delete
+# nothing of the game's data or from a run may ship
+bad=$(cd "$STAGE/$TITLE_ID" && find . -type f \( -iname '*.u' -o -iname '*.unr' -o -iname '*.utx' -o -iname '*.uax' -o -iname '*.umx' \
+    -o -iname '*.usa' -o -iname '*.dll' -o -iname '*.exe' -o -iname '*.log' -o -path './data/*' \))
+[ -z "$bad" ] || { echo "error: files that must not ship:" >&2; echo "$bad" >&2; exit 1; }
 OUT=$HERE/dist/UnrealGold-PS5-v$VERSION.zip
 rm -f "$OUT"
 (cd "$STAGE" && zip -qr "$OUT" "$TITLE_ID")
