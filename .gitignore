@@ -1,0 +1,19 @@
+build/
+dist/
+data/
+*.log
+.DS_Store
+# game data and the disc's files never go in the repository
+Unreal/
+UnrealTournament/
+iso-extract/
+disc/
+*.iso
+*.u
+*.unr
+*.utx
+*.uax
+*.umx
+# the build uses art/*.png
+art/*.jpeg
+TODO.md
