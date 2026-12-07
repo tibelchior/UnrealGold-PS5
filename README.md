@@ -33,6 +33,25 @@ Known limits:
   compiled into the Windows `UPak.dll`. Its routes are checked; how the monster moves in play is not.
 - An OldUnreal 227 install cannot be used: its scripts need OldUnreal's own engine.
 
+## Why it also needs files from Unreal Tournament
+
+An Unreal Engine game is two things that have to match: the **engine**, a compiled program, and **script packages**
+(`.u` files) that program loads. Unreal Gold's own program is a Windows one, and no source code for its version of the
+engine (226) was available to rebuild it for the PS5. What was available is the source of the engine that came a little
+later, in **Unreal Tournament** (v400).
+
+Three of the packages are part of the engine rather than the game: `Core.u`, `Engine.u` and `Fire.u`. They describe, to
+the byte, objects that the program itself also defines. Tournament's program cannot work with Unreal Gold's versions of
+those three, so it gets Tournament's.
+
+Everything that makes it Unreal Gold stays Unreal Gold's: the maps, textures, sounds and music, the monsters, weapons
+and rules, the expansion and the menus. Where Unreal's scripts expect something that only its own engine packages had,
+the port fills the gap (see [What had to change](#how-it-is-put-together)).
+
+The three files are Epic's, so neither this repository nor the release includes them. Take them from a **v400** Unreal
+Tournament, such as the original retail CD. Later versions (436 and newer, as sold by stores) have not been tried and may
+not work.
+
 ## Install
 
 You need a PS5 that already runs homebrew: an enabler such as etaHEN, ShadowMountPlus (it shows titles in

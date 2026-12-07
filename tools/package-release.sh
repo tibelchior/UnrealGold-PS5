@@ -24,6 +24,9 @@ cat > "$STAGE/$TITLE_ID/Unreal/PUT_THE_GAME_FILES_HERE.txt" <<'TXT'
    folder, with exactly these folder names.
 2. Then copy Core.u, Engine.u and Fire.u from the System folder of your Unreal Tournament (v400) into System here,
    replacing Unreal Gold's three files of the same names.
+
+Why: this port runs on Unreal Tournament's engine, and those three files are part of the engine, so they have to match
+it. The game itself stays Unreal Gold. Use a v400 copy of Unreal Tournament; later versions have not been tried.
 TXT
 L=$STAGE/$TITLE_ID/licenses
 cp "$HERE/LICENSING.md" "$L/"
